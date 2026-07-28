@@ -4,7 +4,6 @@ on: [push, pull_request]
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
         include:
@@ -14,6 +13,8 @@ jobs:
             artifact: build/Release/scramble.exe
           - os: macos-latest
             artifact: build/scramble
+
+    runs-on: ${{ matrix.os }}
 
     steps:
       - uses: actions/checkout@v7
