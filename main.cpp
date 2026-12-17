@@ -1,5 +1,6 @@
 #include <array>
 #include <cstdint>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 
@@ -7,8 +8,8 @@ constexpr size_t SECTOR_SIZE = 2352;
 
 static constexpr auto ECMA_130 = []() {
     uint16_t sr = 1;
-    std::array<uint8_t, SECTOR_SIZE> arr{};
-    for (uint16_t i = 12; i < SECTOR_SIZE; ++i) {
+    std::array<uint8_t, SECTOR_SIZE * 2> arr{};
+    for (uint16_t i = 12; i < SECTOR_SIZE * 2; ++i) {
         arr[i] = static_cast<uint8_t>(sr);
         for (uint8_t b = 0; b < 8; ++b) {
             uint16_t c = sr & 1 ^ sr >> 1 & 1;
